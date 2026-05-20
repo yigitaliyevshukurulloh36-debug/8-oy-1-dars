@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ student.name }} | O'quvchi haqida{% endblock %}
+
+{% block content %}
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+    .profile-avatar {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        margin: 0 auto;
+        overflow: hidden;
+        border: 4px solid white;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .profile-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .profile-avatar i {
+        font-size: 4rem;
+        color: white;
+    }
+    .info-card {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+    }
+    .info-label {
+        font-size: 0.875rem;
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .info-value {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #1f2937;
+        word-break: break-word;
+    }
+    .contact-btn {
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .contact-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        color: white;
+    }
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: white;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.5rem;
+        color: #374151;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-bottom: 1.5rem;
+    }
+    .back-btn:hover {
+        background: #f3f4f6;
+        transform: translateX(-3px);
+    }
+    .detail-section {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .detail-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #3b82f6;
+        display: inline-block;
+    }
+    .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+        justify-content: center;
+    }
+    .whatsapp-btn {
+        background: #25D366;
+    }
+    .whatsapp-btn:hover {
+        background: #128C7E;
+        box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    }
+    .telegram-btn {
+        background: #0088cc;
+    }
+    .telegram-btn:hover {
+        background: #006699;
+        box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
+    }
+    .email-btn {
+        background: #ea4335;
+    }
+    .email-btn:hover {
+        background: #c5221f;
+        box-shadow: 0 10px 20px rgba(234, 67, 53, 0.3);
+    }
+    .edit-btn {
+        background: #f59e0b;
+    }
+    .edit-btn:hover {
+        background: #d97706;
+        box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+    }
+</style>
+
+<!-- Orqaga tugmasi -->
+<div class="mb-4">
+    <a href="javascript:history.back()" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Orqaga
+    </a>
+</div>
+
+<!-- Profil header -->
+<div class="profile-header text-white text-center">
+    <div class="profile-avatar">
+        {% if student.image %}
+            <img src="{{ student.image.url }}" alt="{{ student.name }}">
+        {% else %}
+            <i class="fas fa-user-graduate"></i>
+        {% endif %}
+    </div>
+    <h1 class="text-2xl md:text-3xl font-bold mt-4">{{ student.name }}</h1>
+    <p class="text-white/90 mt-2">
+        <i class="fas fa-graduation-cap mr-1"></i> {{ student.course.name }} kursi o'quvchisi
+    </p>
+</div>
+
+
+
+<!-- Asosiy ma'lumotlar gridi -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <!-- Shahsiy ma'lumotlar -->
+    <div class="info-card">
+        <div class="info-label">
+            <i class="fas fa-user-circle text-accent"></i>
+            <span>Shaxsiy ma'lumotlar</span>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <div class="text-xs text-gray-500">To'liq ismi</div>
+                <div class="info-value">{{ student.name }}</div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500">Yoshi</div>
+                <div class="info-value">{{ student.age }} yosh</div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500">Manzili</div>
+                <div class="info-value">
+                    <i class="fas fa-map-marker-alt text-accent mr-1"></i>
+                    {{ student.address }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kurs ma'lumotlari -->
+    <div class="info-card">
+        <div class="info-label">
+            <i class="fas fa-book-open text-accent"></i>
+            <span>Kurs ma'lumotlari</span>
+        </div>
+        <div class="space-y-3">
+            <div>
+                <div class="text-xs text-gray-500">Kurs nomi</div>
+                <div class="info-value">{{ student.course.name }}</div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500">Kurs narxi</div>
+                <div class="info-value">{{ student.course.price }} so'm</div>
+            </div>
+            <div>
+                <div class="text-xs text-gray-500">Davomiyligi</div>
+                <div class="info-value">{{ student.course.duration }} oy</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Kontakt ma'lumotlar -->
+<div class="info-card mb-6">
+    <div class="info-label">
+        <i class="fas fa-address-card text-accent"></i>
+        <span>Kontakt ma'lumotlar</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <div class="text-xs text-gray-500">Telefon raqami</div>
+            <div class="info-value flex items-center gap-2">
+                <i class="fas fa-phone text-accent"></i>
+                {{ student.phone }}
+            </div>
+        </div>
+        <div>
+            <div class="text-xs text-gray-500">Email manzili</div>
+            <div class="info-value flex items-center gap-2">
+                <i class="fas fa-envelope text-accent"></i>
+                {{ student.email }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Qo'shimcha ma'lumotlar (agar kerak bo'lsa) -->
+<div class="detail-section">
+    <h3 class="detail-title">
+        <i class="fas fa-info-circle mr-2 text-accent"></i>
+        Qo'shimcha ma'lumotlar
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+            <i class="fas fa-calendar-check text-2xl text-accent"></i>
+            <div>
+                <div class="text-xs text-gray-500">Ro'yxatdan o'tgan</div>
+                <div class="font-medium">{{ student.created_at|date:"d.m.Y"|default:"Ma'lumot yo'q" }}</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+            <i class="fas fa-id-card text-2xl text-accent"></i>
+            <div>
+                <div class="text-xs text-gray-500">O'quvchi ID</div>
+                <div class="font-medium">#{{ student.id }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bog'lanish tugmalari -->
+<div class="action-buttons">
+    <a href="tel:{{ student.phone }}" class="contact-btn">
+        <i class="fas fa-phone-alt"></i>
+        Qo'ng'iroq qilish
+    </a>
+    <a href="https://wa.me/{{ student.phone|cut:'+' }}" target="_blank" class="contact-btn whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+        WhatsApp
+    </a>
+    <a href="https://t.me/{{ student.phone }}" target="_blank" class="contact-btn telegram-btn">
+        <i class="fab fa-telegram-plane"></i>
+        Telegram
+    </a>
+    <a href="mailto:{{ student.email }}" class="contact-btn email-btn">
+        <i class="far fa-envelope"></i>
+        Email yozish
+    </a>
+</div>
+
+<!-- Tahrirlash tugmasi (agar admin yoki ruxsat bo'lsa) -->
+{% if request.user.is_superuser %}
+<div class="text-center mt-6">
+    <a href="{% url 'student_update' student.pk %}" class="contact-btn edit-btn">
+        <i class="fas fa-edit"></i>
+        Ma'lumotlarni tahrirlash
+    </a>
+</div>
+{% endif %}
+{% endblock %}

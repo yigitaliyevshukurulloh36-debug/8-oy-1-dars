@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>{% block title %}Loyiha{% endblock %}</title>
+    <!-- Tailwind CSS v3 + Font Awesome 6 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind konfiguratsiyasi -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#1e293b',
+                        accent: '#3b82f6',
+                        accentDark: '#2563eb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #fef3c7 100%);
+            background-attachment: fixed;
+        }
+
+        /* Asosiy container animatsiyasi */
+        .content-wrapper {
+            flex: 1;
+            animation: fadeInPage 0.6s ease-out;
+        }
+
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Chiroyli scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+        }
+
+        /* Navbar link hover effektlari */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 70%;
+        }
+
+        .nav-active {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1));
+            border-radius: 0.75rem;
+            font-weight: 600;
+            color: #3b82f6 !important;
+        }
+
+        /* Card glow effekti */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Container responsive - chiroyli markazlash */
+        .custom-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .custom-container {
+                padding: 0 2rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .custom-container {
+                padding: 0 2.5rem;
+            }
+        }
+
+        /* Gradient border effekti */
+        .gradient-border {
+            position: relative;
+            background: white;
+            border-radius: 1rem;
+        }
+
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            border-radius: 1rem;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+
+        /* Mobil menyu uchun */
+        .mobile-menu-open {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer link hover */
+        .footer-link {
+            transition: all 0.2s ease;
+        }
+
+        .footer-link:hover {
+            transform: translateX(5px);
+            color: #3b82f6;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+{% include 'includes/navbar.html' %}
+
+<!-- ======================= ASOSIY KONTENT ======================= -->
+<div class="content-wrapper">
+    <!-- Breadcrumbs (ixtiyoriy) -->
+    {% block breadcrumbs %}
+    <div class="custom-container mt-6">
+        <nav class="flex items-center space-x-2 text-sm text-gray-600 bg-white/40 backdrop-blur-sm inline-flex px-4 py-2 rounded-full shadow-sm">
+            <a href="{% url 'home' %}" class="hover:text-accent transition-colors">
+                <i class="fas fa-home mr-1"></i> Bosh sahifa
+            </a>
+            {% block breadcrumb_extra %}
+            {% endblock %}
+        </nav>
+    </div>
+    {% endblock %}
+
+    <!-- FAQAT BIRTA BLOCK CONTENT - MUKAMMAL -->
+    <div class="custom-container py-8 md:py-12">
+        <div class="animate-slide-up">
+            {% block content %}
+            <!-- Default content - faqat bitta block -->
+            <div class="min-h-[60vh] flex items-center justify-center">
+                <div class="max-w-3xl w-full mx-auto">
+                    <div class="glass-card rounded-2xl p-8 md:p-12 text-center transform transition-all hover:scale-[1.02] duration-500">
+                        <div class="inline-flex p-4 bg-gradient-to-br from-accent/20 to-purple-600/20 rounded-full mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-accent" fill="none"
+                                 viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-primary via-accent to-purple-600 bg-clip-text text-transparent mb-4">
+                            Xush kelibsiz!
+                        </h1>
+                        <p class="text-gray-600 text-lg md:text-xl mb-6 leading-relaxed">
+                            Zamonaviy va mukammal <span class="font-semibold text-accent">base.html</span> shabloni
+                        </p>
+                        <div class="h-1 w-24 bg-gradient-to-r from-accent to-purple-600 mx-auto rounded-full mb-6"></div>
+                        <p class="text-gray-500">
+                            Ushbu shablon <code class="bg-gray-100 px-2 py-1 rounded-md text-accent font-mono text-sm">&#123;%
+                            block content %&#125;</code> orqali voris olish uchun yaratilgan.
+                            Chiroyli va responsive dizayn, Tailwind CSS bilan bezatilgan.
+                        </p>
+                        <div class="mt-8 flex flex-wrap gap-3 justify-center">
+                                <span class="px-4 py-2 bg-gradient-to-r from-accent/10 to-purple-600/10 rounded-full text-sm font-medium text-accent">
+                                    <i class="fas fa-mobile-alt mr-1"></i> Responsive
+                                </span>
+                            <span class="px-4 py-2 bg-gradient-to-r from-accent/10 to-purple-600/10 rounded-full text-sm font-medium text-accent">
+                                    <i class="fas fa-tachometer-alt mr-1"></i> Tezkor
+                                </span>
+                            <span class="px-4 py-2 bg-gradient-to-r from-accent/10 to-purple-600/10 rounded-full text-sm font-medium text-accent">
+                                    <i class="fas fa-palette mr-1"></i> Zamonaviy
+                                </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endblock %}
+        </div>
+    </div>
+</div>
+
+{% include 'includes/footer.html' %}
+
+<!-- ======================= SCRIPTS ======================= -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<script>
+    (function() {
+        // Mobil menyu toggle
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const menuPanel = document.getElementById('mobileMenuPanel');
+
+        if (menuBtn && menuPanel) {
+            menuBtn.addEventListener('click', () => {
+                menuPanel.classList.toggle('hidden');
+                if (!menuPanel.classList.contains('hidden')) {
+                    menuPanel.classList.add('mobile-menu-open');
+                } else {
+                    menuPanel.classList.remove('mobile-menu-open');
+                }
+            });
+        }
+
+        // Aktiv linklarni belgilash
+        const currentPath = window.location.pathname;
+        const allLinks = document.querySelectorAll('a[href]');
+        allLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href !== '#' && href !== '/' && currentPath === href) {
+                link.classList.add('nav-active');
+            } else if (href === '/' && currentPath === '/') {
+                link.classList.add('nav-active');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+    })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

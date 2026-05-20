@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+
+    {% if '/update/' in request.path %}
+
+    <button type="submit" class="btn btn-success">
+
+            O'zgartirish
+
+    </button>
+
+    {% else %}
+    <button type="submit" class="btn btn-info">
+
+            Saqlash
+
+    </button>
+    {% endif %}
+
+</form>
+
+{% endblock %}

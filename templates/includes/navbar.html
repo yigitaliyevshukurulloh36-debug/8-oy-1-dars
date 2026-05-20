@@ -1,0 +1,111 @@
+<!-- ======================= NAVBAR (Zamonaviy Glassmorphism) ======================= -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl shadow-lg border-b border-white/20">
+    <div class="custom-container">
+        <div class="flex justify-between items-center py-3 md:py-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-purple-600 flex items-center justify-center shadow-lg animate-pulse-slow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <a href="{% url 'home' %}"
+                   class="text-2xl font-extrabold bg-gradient-to-r from-primary via-accent to-purple-600 bg-clip-text text-transparent hover:scale-105 transition-transform duration-300">
+                    Loyiha
+                </a>
+                <span class="hidden sm:inline-flex text-xs font-bold bg-gradient-to-r from-accent to-purple-600 text-white px-2.5 py-1 rounded-full shadow-md">Beta</span>
+            </div>
+
+            <!-- Desktop menyu -->
+            <div class="hidden md:flex items-center space-x-2">
+                <a href="{% url 'home' %}"
+                   class="nav-link px-5 py-2.5 rounded-xl text-gray-700 font-medium hover:text-accent transition-all duration-300 {% if request.resolver_match.url_name == 'home' %}nav-active{% endif %}">
+                    <i class="fas fa-home mr-2"></i> Bosh sahifa
+                </a>
+
+
+                <div class="h-8 w-px bg-gradient-to-b from-transparent via-gray-300 to-transparent mx-2"></div>
+
+                <button class="relative group px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-user-circle mr-2"></i>
+                    {% if request.user.is_authenticated %}
+                    {{ request.user.username }}
+                    {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    {% endif %}
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                </button>
+
+                <button class="relative group px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-user-circle mr-2"></i>
+
+                    {% if request.user.is_authenticated %}
+
+                    <a href="{% url 'logaut' %}">Logaut</a>
+
+                    {% endif %}
+
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                </button>
+
+            </div>
+
+            <div>
+                <a href="{% url 'create_course' %}" class="btn btn-info">
+               Kurs qo'shish ➕
+                </a>
+
+
+            </div>
+
+            {% if course %}
+            <div>
+                <a href="{% url 'course_update' course.pk %}" class="btn btn-success">
+               Kurs o'zgartirish
+                </a>
+            </div>
+            {% endif %}
+
+
+
+            <div>
+                <a href=" {% url 'create_student' %} " class="btn btn-info">
+               O'quvchi qo'shish ➕
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Mobile menu tugmasi -->
+            <div class="md:hidden">
+                <button id="mobileMenuBtn"
+                        class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-accent to-purple-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil menyu paneli -->
+        <div id="mobileMenuPanel" class="hidden md:hidden pb-4 space-y-2 border-t border-gray-200/50 mt-2">
+            <a href="{% url 'home' %}"
+               class="flex items-center px-4 py-3 rounded-xl text-gray-700 hover:bg-gradient-to-r hover:from-accent/10 hover:to-purple-600/10 transition-all duration-300">
+                <i class="fas fa-home w-6 text-accent"></i>
+                <span class="ml-3 font-medium">Bosh sahifa</span>
+            </a>
+            {% block mobile_nav_links %}{% endblock %}
+            <div class="pt-2 border-t border-gray-200/50 mt-2">
+                <button class="w-full flex items-center px-4 py-3 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium transition-all hover:shadow-lg">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Kirish
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
