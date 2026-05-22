@@ -250,10 +250,15 @@
                 </div>
             </div>
 
+            {% if perms.main.view_student %}
+
             <!-- Batafsil tugmasi -->
             <a href="{% url 'student' student.pk %}" class="btn-detail">
                 <i class="fas fa-info-circle mr-1"></i> Batafsil
             </a>
+
+            {% endif %}
+
         </div>
         {% empty %}
         <div class="col-span-full text-center py-12 text-gray-500">

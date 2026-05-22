@@ -26,58 +26,65 @@
                 </a>
 
 
-                <div class="h-8 w-px bg-gradient-to-b from-transparent via-gray-300 to-transparent mx-2"></div>
-
-                <button class="relative group px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                    <i class="fas fa-user-circle mr-2"></i>
-                    {% if request.user.is_authenticated %}
-                    {{ request.user.username }}
-                    {% else %}
-                    <a href="{% url 'login' %}">Login</a>
-                    {% endif %}
-                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
-                </button>
-
-                <button class="relative group px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                    <i class="fas fa-user-circle mr-2"></i>
-
-                    {% if request.user.is_authenticated %}
-
-                    <a href="{% url 'logaut' %}">Logaut</a>
-
-                    {% endif %}
-
-                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
-                </button>
-
             </div>
 
             <div>
+
+                {% if perms.main.add_course %}
+
                 <a href="{% url 'create_course' %}" class="btn btn-info">
-               Kurs qo'shish ➕
+                    Kurs qo'shish ➕
                 </a>
 
+                {% endif %}
 
             </div>
 
             {% if course %}
             <div>
                 <a href="{% url 'course_update' course.pk %}" class="btn btn-success">
-               Kurs o'zgartirish
+                    Kurs o'zgartirish
                 </a>
             </div>
             {% endif %}
 
 
-
             <div>
+
+                {% if perms.main.add_student %}
+
                 <a href=" {% url 'create_student' %} " class="btn btn-info">
-               O'quvchi qo'shish ➕
+                    O'quvchi qo'shish ➕
                 </a>
 
+                {% endif %}
 
             </div>
 
+
+            <div class="h-8 w-px bg-gradient-to-b from-transparent via-gray-300 to-transparent mx-2"></div>
+
+            <button class="relative group px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-user-circle mr-2"></i>
+                {% if request.user.is_authenticated %}
+                {{ request.user.username }}
+                {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+                <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+            </button>
+
+            <button class="relative group px-4 py-2.5 rounded-xl bg-gradient-to-r from-accent to-purple-600 text-white font-medium hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-user-circle mr-2"></i>
+
+                {% if request.user.is_authenticated %}
+
+                <a href="{% url 'logaut' %}">Logaut</a>
+
+                {% endif %}
+
+                <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+            </button>
 
 
             <!-- Mobile menu tugmasi -->

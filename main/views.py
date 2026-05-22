@@ -1,4 +1,4 @@
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, permission_required
 from django.shortcuts import render, get_object_or_404, redirect
 
 from .models import Course, Student
@@ -25,11 +25,15 @@ def course_student(request, course_id):
     }
     return render(request, 'main/home.html', context)
 
+@login_required(login_url='login')
+@permission_required('main.view_student', raise_exception=True)
 def student_detail(request, student_id):
     student = get_object_or_404(Student, pk=student_id)
     return render(request, 'main/student.html', {'student': student})
 
-@login_required(login_url='home')
+
+@login_required(login_url='login')
+@permission_required('main.add_course', raise_exception=True)
 def create_course(request):
     if request.method == 'POST':
         form = CourseForm(data=request.POST, files=request.FILES)
@@ -45,7 +49,9 @@ def create_course(request):
     }
     return render(request, 'main/create_course.html', context)
 
-@login_required(login_url='home')
+
+@login_required(login_url='login')
+@permission_required('main.add_student', raise_exception=True)
 def create_student(request):
     if request.method == 'POST':
         form = StudentForm(data=request.POST, files=request.FILES)
@@ -61,7 +67,9 @@ def create_student(request):
     }
     return render(request, 'main/create_student.html', context)
 
-@login_required(login_url='home')
+
+@login_required(login_url='login')
+@permission_required('main.change_course', raise_exception=True)
 def course_update(request, course_id):
     course = get_object_or_404(Course, pk=course_id)
     if request.method == 'POST':
@@ -78,7 +86,8 @@ def course_update(request, course_id):
     return render(request, 'main/create_course.html', context)
 
 
-@login_required(login_url='home')
+@login_required(login_url='login')
+@permission_required('main.change_student', raise_exception=True)
 def student_update(request, student_id):
     student = get_object_or_404(Student, pk=student_id)
     if request.method == 'POST':

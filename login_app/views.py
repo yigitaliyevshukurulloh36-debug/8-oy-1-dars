@@ -27,7 +27,7 @@ def login_view(request):
             user = form.get_user()
             login(request, user)
             messages.success(request, f"Assalomu alekum {user.username} Xush kelibsiz !!!")
-            return redirect('login')
+            return redirect('home')
     else:
         form = LoginForm()
     context = {
